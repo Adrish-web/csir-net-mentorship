@@ -2,20 +2,18 @@ import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Trophy, AlertTriangle, Lightbulb, Activity, Lock } from "lucide-react";
 import { SYLLABUS_DATA, KEY_FINDINGS } from "../lib/constants";
+import { scrollToElement } from "../lib/scroll";
+import { useBodyScrollLock } from "../hooks/useBodyScrollLock";
 
 export const SyllabusModal = ({ isOpen, onClose }) => {
   const [showPaywall, setShowPaywall] = useState(false);
   const scrollRef = useRef(null);
 
-  // Lock body scroll when modal is open
+  useBodyScrollLock(isOpen);
+
+  // Reset paywall when reopened
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-      setShowPaywall(false); // Reset paywall when reopened
-    } else {
-      document.body.style.overflow = 'unset';
-    }
-    return () => { document.body.style.overflow = 'unset'; };
+    if (isOpen) setShowPaywall(false);
   }, [isOpen]);
 
   // Show paywall after 40% scroll or 60 seconds
@@ -116,9 +114,7 @@ export const SyllabusModal = ({ isOpen, onClose }) => {
                       onClick={() => {
                         setShowPaywall(false);
                         onClose && onClose();
-                        setTimeout(() => {
-                          document.getElementById("pricing")?.scrollIntoView({ behavior: "smooth", block: "start" });
-                        }, 300);
+                        setTimeout(() => scrollToElement("pricing"), 300);
                       }}
                       className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-white font-semibold bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 transition-all duration-300 w-full shadow-lg hover:shadow-cyan-500/25"
                     >

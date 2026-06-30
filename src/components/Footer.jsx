@@ -1,15 +1,9 @@
-// src/components/Footer.jsx
 import { Mail, Phone, FlaskConical, Instagram, Facebook, Linkedin } from "lucide-react";
-import { BRAND } from "../lib/constants";
+import { BRAND, SOCIAL_LINKS } from "../lib/constants";
+
+const socialIconMap = { LinkedIn: Linkedin, Instagram, Facebook };
 
 export const Footer = () => {
-  // Replace these with your actual profile links
-  const socials = [
-    { icon: Instagram, href: "https://www.instagram.com/the_celestial_conspiracy/", label: "Instagram" },
-    { icon: Facebook, href: "https://www.facebook.com/profile.php?id=100052865653169", label: "Facebook" },
-    { icon: Linkedin, href: "https://www.linkedin.com/in/a-drish-ghosh/", label: "LinkedIn" },
-  ];
-
   return (
     <footer data-testid="footer" className="relative border-t border-white/10 bg-black/40 backdrop-blur-md">
       <div className="max-w-7xl mx-auto px-6 md:px-12 py-12 md:py-16">
@@ -51,15 +45,15 @@ export const Footer = () => {
               
               {/* Social Media Row */}
               <div className="pt-3 flex items-center gap-4">
-                {socials.map((social, idx) => {
-                  const Icon = social.icon;
+                {SOCIAL_LINKS.map((social, idx) => {
+                  const Icon = socialIconMap[social.platform];
                   return (
                     <a
                       key={idx}
                       href={social.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={social.label}
+                      aria-label={social.platform}
                       className="text-slate-400 hover:text-cyan-400 hover:-translate-y-1 transition-all duration-300"
                     >
                       <Icon className="w-5 h-5" />
@@ -81,7 +75,7 @@ export const Footer = () => {
 
         <div className="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div className="text-xs text-slate-500">
-            © {new Date().getFullYear()} {BRAND.name}. All rights reserved.
+            &copy; {new Date().getFullYear()} {BRAND.name}. All rights reserved.
           </div>
           <div className="text-xs text-slate-500">
             Crafted with research-grade precision.

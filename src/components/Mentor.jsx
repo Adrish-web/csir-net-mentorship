@@ -3,7 +3,9 @@ import {
   GraduationCap, Award, Globe2, FlaskConical, FileText, Cpu, MapPin, BadgeCheck, 
   Instagram, Facebook, Linkedin 
 } from "lucide-react";
-import { IMAGES, MENTOR_CARDS } from "../lib/constants";
+import { IMAGES, MENTOR_CARDS, SOCIAL_LINKS } from "../lib/constants";
+import { fadeUp } from "../lib/animations";
+import { SectionHeader } from "./ui/SectionHeader";
 
 const iconForEyebrow = (e) => {
   const map = {
@@ -17,40 +19,20 @@ const iconForEyebrow = (e) => {
   return map[e] || BadgeCheck;
 };
 
-const fadeUp = {
-  initial: { opacity: 0, y: 30 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: "-80px" },
-  transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
-};
+const socialIconMap = { LinkedIn: Linkedin, Instagram, Facebook };
 
 export const Mentor = () => {
-  // Replace these with your actual profile links
-  const socialLinks = [
-    { icon: Linkedin, href: "https://www.linkedin.com/in/a-drish-ghosh/" },
-    { icon: Instagram, href: "https://www.instagram.com/the_celestial_conspiracy/" },
-    { icon: Facebook, href: "https://www.facebook.com/profile.php?id=100052865653169" },
-  ];
-
   return (
     <section id="mentor" data-testid="mentor-section" className="relative py-24 md:py-32 overflow-hidden">
       <div className="orb bg-cyan-500/20 w-[420px] h-[420px] top-20 -left-32" />
       <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <motion.div {...fadeUp} className="max-w-3xl">
-          <span className="text-xs sm:text-sm uppercase tracking-[0.25em] font-medium text-cyan-400">
-            The Mentor
-          </span>
-          <h2 className="font-display mt-4 text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white">
-            Learn from a{" "}
-            <span className="bg-gradient-to-r from-cyan-300 to-emerald-300 bg-clip-text text-transparent">
-              Researcher, Mentor & Top Ranker
-            </span>
-          </h2>
-          <p className="mt-5 text-base md:text-lg text-slate-300 leading-relaxed">
-            A teacher who has cleared the exam — and is actively in the lab. You learn the science the way it is
-            practiced at world-class institutions.
-          </p>
-        </motion.div>
+        <SectionHeader
+          eyebrow="The Mentor"
+          title="Learn from a"
+          highlight="Researcher, Mentor & Top Ranker"
+          highlightGradient="from-cyan-300 to-emerald-300"
+          description="A teacher who has cleared the exam — and is actively in the lab. You learn the science the way it is practiced at world-class institutions."
+        />
 
         {/* Bento grid */}
         <div className="mt-14 grid grid-cols-1 md:grid-cols-12 gap-6">
@@ -85,8 +67,8 @@ export const Mentor = () => {
 
               {/* Personal Social Media Links */}
               <div className="mt-5 flex items-center gap-3">
-                {socialLinks.map((social, idx) => {
-                  const Icon = social.icon;
+                {SOCIAL_LINKS.map((social, idx) => {
+                  const Icon = socialIconMap[social.platform];
                   return (
                     <a
                       key={idx}
@@ -140,4 +122,3 @@ export const Mentor = () => {
     </section>
   );
 };
-
