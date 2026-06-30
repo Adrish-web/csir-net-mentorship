@@ -16,6 +16,9 @@ import {
   QrCode
 } from "lucide-react";
 import { BRAND, IMAGES, PRICING_INCLUDES } from "../lib/constants";
+import { fadeUp } from "../lib/animations";
+import { highlightElement } from "../lib/scroll";
+import { SectionHeader } from "./ui/SectionHeader";
 
 // --- CONFIGURATIONS ---
 const RAZORPAY_KEY_ID = import.meta.env.VITE_RAZORPAY_KEY_ID || "rzp_test_YourKeyIdHere";
@@ -23,14 +26,6 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwD1178An3Lfv
 
 // DEVICE DETECTION (Are they on a phone or a computer?)
 const isMobile = typeof navigator !== 'undefined' && /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-
-// --- ANIMATION ---
-const fadeUp = {
-  initial: { opacity: 0, y: 30 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: "-80px" },
-  transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
-};
 
 // --- HELPER: Load Razorpay SDK ---
 const loadRazorpayScript = () => {
@@ -100,13 +95,7 @@ export const Pricing = () => {
     // UX FLOW: If form is NOT filled, auto-scroll down to the form!
     if (!form.name || !form.email || !form.phone) {
       toast.error("Please fill your details here first so we can enroll you after payment!");
-      
-      const formEl = document.getElementById("lead-form-container");
-      if (formEl) {
-        formEl.scrollIntoView({ behavior: "smooth", block: "center" });
-        formEl.classList.add("ring-2", "ring-cyan-500", "shadow-[0_0_30px_rgba(6,182,212,0.4)]");
-        setTimeout(() => formEl.classList.remove("ring-2", "ring-cyan-500", "shadow-[0_0_30px_rgba(6,182,212,0.4)]"), 2000);
-      }
+      highlightElement("lead-form-container");
       return;
     }
 
@@ -160,13 +149,7 @@ export const Pricing = () => {
   const handleUpiPayment = async () => {
     if (!form.name || !form.email || !form.phone) {
       toast.error("Please fill your details here first so we can enroll you after payment!");
-      
-      const formEl = document.getElementById("lead-form-container");
-      if (formEl) {
-        formEl.scrollIntoView({ behavior: "smooth", block: "center" });
-        formEl.classList.add("ring-2", "ring-yellow-500", "shadow-[0_0_30px_rgba(234,179,8,0.4)]");
-        setTimeout(() => formEl.classList.remove("ring-2", "ring-yellow-500", "shadow-[0_0_30px_rgba(234,179,8,0.4)]"), 2000);
-      }
+      highlightElement("lead-form-container", "yellow-500");
       return;
     }
 
@@ -184,12 +167,7 @@ export const Pricing = () => {
       toast.info("Please scan the QR code to complete your payment.");
       setShowPaymentPrompt(false);
       
-      const qrEl = document.getElementById("upi-qr-section");
-      if (qrEl) {
-        qrEl.scrollIntoView({ behavior: "smooth", block: "center" });
-        qrEl.classList.add("ring-2", "ring-cyan-500", "shadow-[0_0_30px_rgba(6,182,212,0.4)]");
-        setTimeout(() => qrEl.classList.remove("ring-2", "ring-cyan-500", "shadow-[0_0_30px_rgba(6,182,212,0.4)]"), 2000);
-      }
+      highlightElement("upi-qr-section");
     }
   };
 
@@ -289,20 +267,13 @@ export const Pricing = () => {
       <div className="orb bg-yellow-500/10 w-[360px] h-[360px] bottom-0 -left-20" />
 
       <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <motion.div {...fadeUp} className="max-w-3xl">
-          <span className="text-xs sm:text-sm uppercase tracking-[0.25em] font-medium text-cyan-400">
-            Enrollment
-          </span>
-          <h2 className="font-display mt-4 text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white">
-            Limited Seats.{" "}
-            <span className="bg-gradient-to-r from-yellow-300 to-orange-400 bg-clip-text text-transparent">
-              Serious aspirants only.
-            </span>
-          </h2>
-          <p className="mt-5 text-base md:text-lg text-slate-300 leading-relaxed">
-            Reserve your seat for the CSIR NET Dec 2026 batch. Monthly UPI mandate — cancel anytime.
-          </p>
-        </motion.div>
+        <SectionHeader
+          eyebrow="Enrollment"
+          title="Limited Seats."
+          highlight="Serious aspirants only."
+          highlightGradient="from-yellow-300 to-orange-400"
+          description="Reserve your seat for the CSIR NET Dec 2026 batch. Monthly UPI mandate — cancel anytime."
+        />
 
         <div className="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-8">
           {/* Pricing card */}

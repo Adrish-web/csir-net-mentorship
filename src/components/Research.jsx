@@ -1,12 +1,7 @@
 import { motion } from "framer-motion";
 import { BookOpenText, Microscope, ExternalLink, Activity, Sparkles } from "lucide-react";
-
-const fadeUp = {
-  initial: { opacity: 0, y: 30 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: "-80px" },
-  transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
-};
+import { fadeUp } from "../lib/animations";
+import { SectionHeader } from "./ui/SectionHeader";
 
 export const Research = () => {
   return (
@@ -15,20 +10,14 @@ export const Research = () => {
       <div className="orb bg-cyan-500/10 w-[400px] h-[400px] bottom-10 -left-40" />
 
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
-        <motion.div {...fadeUp} className="max-w-3xl">
-          <span className="text-xs sm:text-sm uppercase tracking-[0.25em] font-medium text-cyan-400 flex items-center gap-2">
-            <Microscope className="w-4 h-4" /> Active Science
-          </span>
-          <h2 className="font-display mt-4 text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white">
-            Publications &{" "}
-            <span className="bg-gradient-to-r from-blue-400 to-cyan-300 bg-clip-text text-transparent">
-              Ongoing Research
-            </span>
-          </h2>
-          <p className="mt-5 text-base md:text-lg text-slate-300 leading-relaxed">
-            Learn from a mentor who isn't just teaching textbook biology, but actively advancing the frontiers of neuro-oncology and cellular communication at world-class labs.
-          </p>
-        </motion.div>
+        <SectionHeader
+          eyebrow="Active Science"
+          eyebrowIcon={<Microscope className="w-4 h-4" />}
+          title="Publications &"
+          highlight="Ongoing Research"
+          highlightGradient="from-blue-400 to-cyan-300"
+          description="Learn from a mentor who isn't just teaching textbook biology, but actively advancing the frontiers of neuro-oncology and cellular communication at world-class labs."
+        />
 
         <div className="mt-14 flex flex-col gap-8">
           {/* Published Paper Card */}
@@ -124,4 +113,3 @@ export const Research = () => {
     </section>
   );
 };
-

@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Menu, X, FlaskConical } from "lucide-react";
+import { scrollToHash } from "../lib/scroll";
 
-// ADD "Notes" TO THE NAVIGATION LINKS HERE
 const links = [
   { label: "About Mentor", href: "#mentor" },
   { label: "Research", href: "#research" },      
-  { label: "Notes", href: "#notes" },            // <-- ADDED THIS LINE
+  { label: "Notes", href: "#notes" },
   { label: "Course Features", href: "#features" },
   { label: "Pricing", href: "#pricing" },
 ];
@@ -24,8 +24,7 @@ export const Navbar = ({ onEnroll }) => {
 
   const handleLink = (href) => {
     setOpen(false);
-    const el = document.querySelector(href);
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    scrollToHash(href);
   };
 
   return (

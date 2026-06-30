@@ -1,14 +1,9 @@
 import { motion } from "framer-motion";
 import { Trophy, GraduationCap, BookOpen, ArrowRight, Sparkles } from "lucide-react";
 import { IMAGES, TRUST_BADGES } from "../lib/constants";
+import { fadeUpOnce } from "../lib/animations";
 
 const iconMap = { Trophy, GraduationCap, BookOpen };
-
-const fadeUp = {
-  initial: { opacity: 0, y: 30 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] },
-};
 
 export const Hero = ({ onPrimary, onSecondary }) => {
   return (
@@ -35,7 +30,7 @@ export const Hero = ({ onPrimary, onSecondary }) => {
       {/* Content */}
       <div className="relative z-10 max-w-5xl mx-auto px-6 md:px-12 text-center flex flex-col items-center gap-8">
         <motion.div
-          {...fadeUp}
+          {...fadeUpOnce}
           className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-cyan-500/30 backdrop-blur-md"
           data-testid="hero-eyebrow"
         >
@@ -46,8 +41,8 @@ export const Hero = ({ onPrimary, onSecondary }) => {
         </motion.div>
 
         <motion.h1
-          {...fadeUp}
-          transition={{ ...fadeUp.transition, delay: 0.05 }}
+          {...fadeUpOnce}
+          transition={{ ...fadeUpOnce.transition, delay: 0.05 }}
           className="font-display text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight leading-[1.05] text-white"
           data-testid="hero-headline"
         >
@@ -57,8 +52,8 @@ export const Hero = ({ onPrimary, onSecondary }) => {
         </motion.h1>
 
         <motion.p
-          {...fadeUp}
-          transition={{ ...fadeUp.transition, delay: 0.15 }}
+          {...fadeUpOnce}
+          transition={{ ...fadeUpOnce.transition, delay: 0.15 }}
           className="text-base md:text-lg text-slate-300 max-w-2xl leading-relaxed"
           data-testid="hero-subheadline"
         >
@@ -69,8 +64,8 @@ export const Hero = ({ onPrimary, onSecondary }) => {
 
         {/* Trust badges */}
         <motion.div
-          {...fadeUp}
-          transition={{ ...fadeUp.transition, delay: 0.25 }}
+          {...fadeUpOnce}
+          transition={{ ...fadeUpOnce.transition, delay: 0.25 }}
           className="flex flex-wrap items-center justify-center gap-3 mt-1"
           data-testid="hero-trust-badges"
         >
@@ -91,8 +86,8 @@ export const Hero = ({ onPrimary, onSecondary }) => {
 
         {/* CTAs */}
         <motion.div
-          {...fadeUp}
-          transition={{ ...fadeUp.transition, delay: 0.35 }}
+          {...fadeUpOnce}
+          transition={{ ...fadeUpOnce.transition, delay: 0.35 }}
           className="flex flex-col sm:flex-row items-center gap-4 mt-6 sm:mt-3 w-full sm:w-auto"
         >
           <button
@@ -114,8 +109,8 @@ export const Hero = ({ onPrimary, onSecondary }) => {
 
         {/* Stats strip */}
         <motion.div
-          {...fadeUp}
-          transition={{ ...fadeUp.transition, delay: 0.5 }}
+          {...fadeUpOnce}
+          transition={{ ...fadeUpOnce.transition, delay: 0.5 }}
           className="grid grid-cols-2 sm:grid-cols-3 gap-6 sm:gap-12 mt-10 pt-8 border-t border-white/10 w-full max-w-3xl"
           data-testid="hero-stats"
         >
@@ -134,4 +129,3 @@ export const Hero = ({ onPrimary, onSecondary }) => {
     </section>
   );
 };
-

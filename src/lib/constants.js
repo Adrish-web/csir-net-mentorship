@@ -63,6 +63,12 @@ export const SYLLABUS_DATA = [
   { unit: 'U10', domain: 'Ecological Principles (Population, Community, Ecosystem, Conservation)', pctB: 8, pctC: 8, density: 'HIGH', dominant: 'C > B', priority: 10 },
 ];
 
+export const SOCIAL_LINKS = [
+  { platform: "LinkedIn", href: "https://www.linkedin.com/in/a-drish-ghosh/" },
+  { platform: "Instagram", href: "https://www.instagram.com/the_celestial_conspiracy/" },
+  { platform: "Facebook", href: "https://www.facebook.com/profile.php?id=100052865653169" },
+];
+
 export const KEY_FINDINGS = [
   { icon: "⚠️", type: "warn", text: "U3 + U5 dominate Section C — Drosophila segmentation, mRNA splicing, and Xenopus axis patterning confirm this bias." },
   { icon: "📌", type: "info", text: "U8 + U1 dominate Section B — Hardy-Weinberg, enzyme kinetics, and protein structure appear across every shift." },

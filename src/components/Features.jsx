@@ -8,42 +8,28 @@ import {
   BadgeIndianRupee,
 } from "lucide-react";
 import { FEATURES } from "../lib/constants";
+import { staggerContainer, staggerItem } from "../lib/animations";
+import { SectionHeader } from "./ui/SectionHeader";
 
 const iconMap = { Brain, FileSearch, MessageCircleQuestion, Microscope, Target, BadgeIndianRupee };
-
-const container = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.08 } },
-};
-const item = {
-  hidden: { opacity: 0, y: 26 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] } },
-};
 
 export const Features = () => {
   return (
     <section id="features" data-testid="features-section" className="relative py-24 md:py-32 overflow-hidden">
       <div className="orb bg-yellow-500/10 w-[420px] h-[420px] top-20 -right-32" />
       <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <div className="max-w-3xl">
-          <span className="text-xs sm:text-sm uppercase tracking-[0.25em] font-medium text-cyan-400">
-            Why this batch
-          </span>
-          <h2 className="font-display mt-4 text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white">
-            Built for{" "}
-            <span className="bg-gradient-to-r from-yellow-300 to-yellow-500 bg-clip-text text-transparent">
-              serious aspirants
-            </span>{" "}
-            who want JRF.
-          </h2>
-          <p className="mt-5 text-base md:text-lg text-slate-300 leading-relaxed">
-            A research-led methodology designed around how top rankers actually think — concepts, patterns, and
-            problem-solving at scientific depth.
-          </p>
-        </div>
+        <SectionHeader
+          eyebrow="Why this batch"
+          title="Built for"
+          highlight="serious aspirants"
+          highlightGradient="from-yellow-300 to-yellow-500"
+          description="A research-led methodology designed around how top rankers actually think — concepts, patterns, and problem-solving at scientific depth."
+        >
+          {" "}who want JRF.
+        </SectionHeader>
 
         <motion.div
-          variants={container}
+          variants={staggerContainer}
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, margin: "-80px" }}
@@ -55,7 +41,7 @@ export const Features = () => {
             return (
               <motion.div
                 key={i}
-                variants={item}
+                variants={staggerItem}
                 data-testid={`feature-card-${i}`}
                 className="group relative rounded-2xl p-7 bg-white/5 backdrop-blur-md border border-white/10 hover:border-cyan-400/40 hover:-translate-y-1 transition-all duration-300 overflow-hidden"
               >
@@ -79,4 +65,3 @@ export const Features = () => {
     </section>
   );
 };
-
