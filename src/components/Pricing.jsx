@@ -18,8 +18,8 @@ import {
 import { BRAND, IMAGES, PRICING_INCLUDES } from "../lib/constants";
 
 // --- CONFIGURATIONS ---
-const RAZORPAY_KEY_ID = import.meta.env.VITE_RAZORPAY_KEY_ID || "rzp_test_YourKeyIdHere";
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwD1178An3LfvJjV63mZBCOiaXBFg5vANulzuc9i1t-2SVBgxgbJZUpLHeby0vO43gcjw/exec";
+const RAZORPAY_KEY_ID = import.meta.env.VITE_RAZORPAY_KEY_ID || "";
+const GOOGLE_SCRIPT_URL = import.meta.env.VITE_GOOGLE_SCRIPT_URL || "";
 
 // DEVICE DETECTION (Are they on a phone or a computer?)
 const isMobile = typeof navigator !== 'undefined' && /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
@@ -50,23 +50,40 @@ export const Pricing = () => {
   // NEW STATE: Controls the Upsell Popup after getting free notes
   const [showPaymentPrompt, setShowPaymentPrompt] = useState(false);
 
+  // --- INPUT VALIDATION ---
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const PHONE_RE = /^\+?[0-9]{7,15}$/;
+  const sanitize = (str) => str.replace(/[<>"'`;]/g, "").trim().slice(0, 500);
+
   // --- 1. GOOGLE SHEETS FORM SUBMISSION ---
   const submitLead = async (opts = {}) => {
     if (!form.name || !form.email || !form.phone) {
       toast.error("Please fill all required fields.");
       return false;
     }
+    if (!EMAIL_RE.test(form.email)) {
+      toast.error("Please enter a valid email address.");
+      return false;
+    }
+    if (!PHONE_RE.test(form.phone.replace(/[\s-]/g, ""))) {
+      toast.error("Please enter a valid phone number.");
+      return false;
+    }
+    if (!GOOGLE_SCRIPT_URL) {
+      toast.error("Form submission endpoint is not configured.");
+      return false;
+    }
 
     try {
       setSubmitting(true);
       const data = new URLSearchParams();
-      data.append("name", form.name);
-      data.append("email", form.email);
-      data.append("phone", form.phone);
+      data.append("name", sanitize(form.name));
+      data.append("email", sanitize(form.email));
+      data.append("phone", sanitize(form.phone));
       
-      let finalMessage = form.message;
+      let finalMessage = sanitize(form.message);
       if (opts.paymentId) {
-        finalMessage += `\n[✅ PAID VIA: ${opts.paymentId}]`;
+        finalMessage += `\n[PAID VIA: ${sanitize(opts.paymentId)}]`;
       }
       data.append("message", finalMessage);
 
@@ -92,8 +109,8 @@ export const Pricing = () => {
 
   // --- 2. RAZORPAY PAYMENT ---
   const handleRazorpayPayment = async () => {
-    if (RAZORPAY_KEY_ID === "rzp_test_YourKeyIdHere" || !RAZORPAY_KEY_ID) {
-      toast.error("Developer Error: Razorpay Key is missing in .env file.");
+    if (!RAZORPAY_KEY_ID) {
+      toast.error("Payment gateway is not configured. Please contact support.");
       return;
     }
 
