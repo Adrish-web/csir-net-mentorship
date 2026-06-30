@@ -83,6 +83,7 @@ export const Pricing = () => {
       }
       return true;
     } catch (e) {
+      console.error("[submitLead] Submission failed:", e);
       toast.error("Could not submit. Please check your connection.");
       return false;
     } finally {
@@ -111,7 +112,16 @@ export const Pricing = () => {
     }
 
     setSubmitting(true);
-    const res = await loadRazorpayScript();
+
+    let res;
+    try {
+      res = await loadRazorpayScript();
+    } catch (err) {
+      console.error("[handleRazorpayPayment] Script load error:", err);
+      toast.error("Razorpay failed to load. Please check your internet connection.");
+      setSubmitting(false);
+      return;
+    }
 
     if (!res) {
       toast.error("Razorpay failed to load. Please check your internet connection.");
@@ -127,12 +137,20 @@ export const Pricing = () => {
         name: BRAND.name,
         description: "CSIR NET Dec 2026 Batch",
         handler: async function (response) {
-          toast.success("Payment Successful! Enrolling you now...");
-          await submitLead({ silent: true, paymentId: `Razorpay - ${response.razorpay_payment_id}` }); 
-          toast.success("Welcome to the batch! Please check your email.");
-          
-          setForm({ name: "", email: "", phone: "", message: "" }); 
-          setShowPaymentPrompt(false);
+          try {
+            toast.success("Payment Successful! Enrolling you now...");
+            const enrolled = await submitLead({ silent: true, paymentId: `Razorpay - ${response.razorpay_payment_id}` });
+            if (enrolled) {
+              toast.success("Welcome to the batch! Please check your email.");
+              setForm({ name: "", email: "", phone: "", message: "" });
+              setShowPaymentPrompt(false);
+            } else {
+              toast.error("Payment received but enrollment failed. Please contact support.");
+            }
+          } catch (err) {
+            console.error("[Razorpay handler] Enrollment error after payment:", err);
+            toast.error("Payment received but enrollment failed. Please contact support.");
+          }
         },
         prefill: {
           name: form.name,
@@ -149,8 +167,8 @@ export const Pricing = () => {
         toast.error("Payment Failed: " + response.error.description);
       });
     } catch (error) {
-      console.error(error);
-      toast.error("Failed to open Razorpay.");
+      console.error("[handleRazorpayPayment] Failed to open Razorpay:", error);
+      toast.error("Failed to open Razorpay. Please try again or use UPI.");
     } finally {
       setSubmitting(false);
     }
@@ -172,7 +190,11 @@ export const Pricing = () => {
 
     if (isMobile) {
       // MOBILE: Submit intent silently, close modal, open UPI apps natively
-      await submitLead({ silent: true, paymentId: "UPI Direct Intent" });
+      const submitted = await submitLead({ silent: true, paymentId: "UPI Direct Intent" });
+      if (!submitted) {
+        toast.error("Could not record your details. Please try again.");
+        return;
+      }
       toast.success("Opening UPI Apps... Please complete the payment there!");
       setShowPaymentPrompt(false);
       
@@ -198,8 +220,9 @@ export const Pricing = () => {
     try {
       await navigator.clipboard.writeText(BRAND.upiId);
       toast.success("UPI ID copied to clipboard!");
-    } catch {
-      toast.error("Could not copy UPI ID");
+    } catch (err) {
+      console.error("[copyUpi] Clipboard write failed:", err);
+      toast.error("Could not copy UPI ID. Please copy it manually.");
     }
   };
 
